@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Mandiri - Widan Health Care</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" id="nav-brand-logo">
+        <img src="image/widan.jpeg" alt="Logo Widan Health Care" class="nav-logo" id="app-logo">
+        <div class="brand-text">
+          <span class="brand-title"><span class="text-teal">WIDAN</span> <span class="text-red">HEALTH</span></span>
+          <span class="brand-subtitle">CARE</span>
+        </div>
+      </div>
+
+      <!-- Hamburger Menu Icon for Mobile -->
+      <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links" id="nav-links-container">
+        <li><a href="#pendaftaran-section" class="nav-link active" id="link-daftar">Daftar Praktik</a></li>
+        <li><a href="#jadwal-section" class="nav-link" id="link-jadwal">Jadwal Praktik</a></li>
+        <li class="nav-auth-item">
+          <button class="btn btn-primary" id="btn-nav-login">
+            <i class="fa-solid fa-user-md-slash" id="login-icon"></i>
+            <span id="login-text">Login Perawat</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- ================= PUBLIC SECTION ================= -->
+    <section id="public-view" class="view-section">
+      <!-- Hero Header -->
+      <header class="hero-header">
+        <div class="hero-badge">
+          <span class="badge-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+          Praktik Mandiri Perawat
+        </div>
+        <h1>Registrasi Pasien Mandiri</h1>
+        <p>Silakan daftarkan diri Anda secara mandiri untuk mendapatkan nomor antrean pemeriksaan di klinik kami.</p>
+      </header>
+
+      <div class="grid-layout">
+        <!-- Left Side: Registration Form -->
+        <div class="card form-card">
+          <div class="card-header">
+            <i class="fa-solid fa-clipboard-list icon-teal"></i>
+            <h2>Isi Data Pendaftaran</h2>
+          </div>
+          <form id="patient-register-form">
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="reg-tanggal">Tanggal Periksa <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-calendar-day input-icon"></i>
+                  <input type="date" id="reg-tanggal" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="reg-umur">Umur (Tahun) <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-circle-info input-icon"></i>
+                  <input type="number" id="reg-umur" min="0" max="150" placeholder="" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group-row wide-first">
+              <div class="form-group">
+                <label for="reg-nama">Nama Lengkap Pasien <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-user input-icon"></i>
+                  <input type="text" id="reg-nama" placeholder="Nama lengkap sesuai KTP" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="reg-nohp">No. HP / WhatsApp <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-phone input-icon"></i>
+                  <input type="tel" id="reg-nohp" placeholder="08xxxxxxxxxx" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-alamat">Alamat Lengkap <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-location-dot input-icon-textarea"></i>
+                <textarea id="reg-alamat" rows="2" placeholder="Masukkan alamat tempat tinggal saat ini"
+                  required></textarea>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-keluhan">Keluhan Utama <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-notes-medical input-icon-textarea"></i>
+                <textarea id="reg-keluhan" rows="3" placeholder="Jelaskan keluhan sakit atau gejala yang Anda rasakan"
+                  required></textarea>
+              </div>
+            </div>
+
+            <!-- Warning when clinic is closed -->
+            <div class="submit-closed-warning hidden" id="submit-closed-warning">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Pendaftaran ditutup karena jadwal praktik sedang <strong>TUTUP</strong>. Silakan mendaftar saat jam
+                buka.</span>
+            </div>
+
+            <button type="submit" class="btn btn-submit btn-block" id="btn-submit-registration">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Side: Clinic Status & Schedule -->
+        <div class="sidebar-layout">
+          <!-- Live Status Card -->
+          <div class="card status-card" id="clinic-status-card">
+            <div class="status-badge" id="clinic-status-badge">
+              <span class="status-dot"></span>
+              <span id="clinic-status-text">Memuat...</span>
+            </div>
+            <h3>Status Praktik Hari Ini</h3>
+            <p id="clinic-status-desc">Silakan tunggu sebentar...</p>
+          </div>
+
+          <!-- Schedule Card -->
+          <div class="card schedule-card" id="jadwal-section">
+            <div class="card-header">
+              <i class="fa-solid fa-clock icon-orange"></i>
+              <h2>Jadwal Buka Praktik</h2>
+            </div>
+            <div class="schedule-list" id="public-schedule-list">
+              <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Memuat jadwal...</div>
+            </div>
+            <div class="schedule-notes" id="public-schedule-notes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NURSE DASHBOARD SECTION ================= -->
+    <section id="nurse-view" class="view-section hidden">
+      <!-- Dashboard Header -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <div class="hero-badge badge-pink">
+            <i class="fa-solid fa-shield-halved"></i> Panel Kontrol Perawat
+          </div>
+          <h1>Dashboard Kelola Praktik</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="btn-refresh-dashboard">
+            <i class="fa-solid fa-arrows-rotate"></i> Refresh Data
+          </button>
+          <button class="btn btn-accent" id="btn-add-patient-manual">
+            <i class="fa-solid fa-plus"></i> Pasien Baru
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Left: Quick Schedule Manager -->
+        <div class="card dashboard-schedule-card">
+          <div class="card-header">
+            <i class="fa-solid fa-calendar-check icon-orange"></i>
+            <h2>Atur Jadwal Buka</h2>
+          </div>
+          <form id="schedule-manage-form">
+            <div class="form-group">
+              <label for="sch-status">Status Praktik Saat Ini</label>
+              <select id="sch-status" class="form-control-select">
+                <option value="Otomatis">Otomatis (Ikuti Jam Operasional)</option>
+                <option value="Buka">Buka Terus (Manual Override)</option>
+                <option value="Tutup">Tutup Terus (Manual Override)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sch-notes">Catatan Tambahan</label>
+              <input type="text" id="sch-notes" placeholder="Contoh: Buka normal / Libur nasional">
+            </div>
+
+            <div id="sch-days-container">
+              <!-- Days row will be loaded dynamically -->
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btn-save-schedule">
+              <i class="fa-solid fa-save"></i> Simpan Jadwal
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Patient Records Table -->
+        <div class="card patient-list-card">
+          <div class="card-header card-header-split">
+            <div class="title-with-icon">
+              <i class="fa-solid fa-users icon-teal"></i>
+              <h2>Daftar Registrasi Pasien</h2>
+            </div>
+            <span class="patient-count-badge" id="patient-count">0 Pasien</span>
+          </div>
+
+          <!-- Filters Bar -->
+          <div class="filters-bar">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="search-patient" placeholder="Cari nama atau nomor registrasi...">
+            </div>
+            <div class="date-filter">
+              <i class="fa-solid fa-filter filter-icon"></i>
+              <input type="date" id="filter-date">
+              <button class="btn btn-icon" id="btn-clear-date-filter" title="Clear Filter Tanggal">
+                <i class="fa-solid fa-times"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Patients Content -->
+          <div class="patient-table-wrapper">
+            <table class="patient-table" id="patients-table">
+              <thead>
+                <tr>
+                  <th>No. Reg</th>
+                  <th>Tanggal</th>
+                  <th>Nama Pasien</th>
+                  <th>Umur</th>
+                  <th>Alamat</th>
+                  <th>No. HP</th>
+                  <th>Keluhan</th>
+                  <th>KIE/Terapi</th>
+                  <th>Biaya</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="patients-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+
+            <!-- Mobile Responsive Card View -->
+            <div class="patient-cards-mobile" id="patients-cards-mobile-container">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="patients-empty-state" class="empty-state hidden">
+              <i class="fa-solid fa-folder-open empty-icon"></i>
+              <p>Tidak ada data pasien yang cocok.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Nurse Login Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box modal-sm animate-pop">
+      <button class="modal-close" id="btn-close-login-modal">&times;</button>
+      <div class="modal-header-centered">
+        <div class="modal-icon-circle bg-teal">
+          <i class="fa-solid fa-user-md"></i>
+        </div>
+        <h2>Login Perawat</h2>
+        <p>Akses khusus perawat pengelola klinik</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user-circle input-icon"></i>
+            <input type="text" id="login-username" placeholder="Masukkan username" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="login-password" placeholder="Masukkan password" required
+              autocomplete="current-password">
+          </div>
+        </div>
+        <div class="error-msg hidden" id="login-error-msg">
+          <i class="fa-solid fa-circle-exclamation"></i> Password atau username salah!
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-submit-login">
+          <i class="fa-solid fa-sign-in-alt"></i> Masuk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Registration Success Modal (Receipt) -->
+  <div class="modal-overlay" id="receipt-modal">
+    <div class="modal-box modal-md animate-pop">
+      <div class="modal-header-centered">
+        <div class="modal-icon-circle bg-success">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2>Pendaftaran Berhasil!</h2>
+        <p>Simpan nomor registrasi Anda untuk pemeriksaan</p>
+      </div>
+
+      <!-- Receipt Card -->
+      <div class="receipt-card" id="receipt-print-area">
+        <div class="receipt-header">
+          <img src="image/widan.jpeg" alt="Widan Logo" class="receipt-logo">
+          <div class="receipt-clinic-info">
+            <h4>WIDAN HEALTH CARE</h4>
+            <p>Praktik Mandiri Perawat</p>
+          </div>
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-number-section">
+          <span class="receipt-label">NOMOR REGISTRASI / ANTREAN</span>
+          <h1 class="receipt-number" id="rec-number">REG-20260628-001</h1>
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-details">
+          <div class="receipt-row">
+            <span class="r-label">Tanggal</span>
+            <span class="r-value" id="rec-date">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">Nama Pasien</span>
+            <span class="r-value font-bold" id="rec-name">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">Umur</span>
+            <span class="r-value" id="rec-age">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">Alamat</span>
+            <span class="r-value" id="rec-address">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">No. HP</span>
+            <span class="r-value" id="rec-nohp">-</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-label">Keluhan</span>
+            <span class="r-value" id="rec-complaint">-</span>
+          </div>
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-footer">
+          <p>Tunjukkan struk/halaman ini kepada perawat saat tiba di klinik.</p>
+          <p class="receipt-thanks">Semoga lekas sembuh</p>
+        </div>
+      </div>
+
+      <div class="modal-actions-row">
+        <button class="btn btn-secondary" id="btn-print-receipt">
+          <i class="fa-solid fa-print"></i> Cetak Struk
+        </button>
+        <button class="btn btn-primary" id="btn-close-receipt">
+          Selesai & Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Add/Edit Patient Modal (Nurse Only) -->
+  <div class="modal-overlay" id="patient-modal">
+    <div class="modal-box modal-md animate-pop">
+      <button class="modal-close" id="btn-close-patient-modal">&times;</button>
+      <div class="modal-header">
+        <h2 id="patient-modal-title">Edit Data Pemeriksaan Pasien</h2>
+      </div>
+      <form id="patient-modal-form">
+        <!-- Hidden input for ID -->
+        <input type="hidden" id="modal-patient-id">
+        <!-- Auto registration number for editing, hidden when creating -->
+        <div class="form-group" id="modal-nomer-group">
+          <label for="modal-patient-nomer">Nomor Registrasi</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-id-card input-icon"></i>
+            <input type="text" id="modal-patient-nomer" readonly class="bg-gray-light">
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="modal-patient-tanggal">Tanggal Periksa <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-calendar-day input-icon"></i>
+              <input type="date" id="modal-patient-tanggal" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="modal-patient-umur">Umur (Tahun) <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-circle-info input-icon"></i>
+              <input type="number" id="modal-patient-umur" min="0" max="150" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="modal-patient-nama">Nama Lengkap Pasien <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="modal-patient-nama" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="modal-patient-nohp">No. HP / WhatsApp</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input type="tel" id="modal-patient-nohp" placeholder="08xxxxxxxxxx">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-patient-alamat">Alamat Lengkap <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-location-dot input-icon-textarea"></i>
+            <textarea id="modal-patient-alamat" rows="2" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-patient-keluhan">Keluhan Utama <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-notes-medical input-icon-textarea"></i>
+            <textarea id="modal-patient-keluhan" rows="2" required></textarea>
+          </div>
+        </div>
+
+        <!-- Section: Nurse Specific Fields -->
+        <div class="nurse-fields-section">
+          <div class="section-title">
+            <i class="fa-solid fa-stethoscope"></i> Hasil Pemeriksaan (Khusus Perawat)
+          </div>
+
+          <div class="form-group">
+            <label for="modal-patient-terapi">KIE/Terapi / Tindakan / Obat <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-mortar-pestle input-icon-textarea"></i>
+              <textarea id="modal-patient-terapi" rows="3"
+                placeholder="Masukkan terapi, obat yang diberikan, dosis, atau tindakan keperawatan"
+                required></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-patient-harga">Biaya Obat & Tindakan (Rp) <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-prefix">Rp</span>
+              <input type="number" id="modal-patient-harga" min="0" step="100" placeholder="Contoh: 75000" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Asuhan Keperawatan -->
+        <div class="askep-fields-section">
+          <div class="section-title">
+            <i class="fa-solid fa-clipboard-check"></i> Asuhan Keperawatan
+          </div>
+
+          <!-- Pengkajian -->
+          <div class="askep-subsection">
+            <h4 class="askep-subtitle"><i class="fa-solid fa-magnifying-glass-chart"></i> Pengkajian</h4>
+            <div class="form-group">
+              <label for="modal-askep-subjektif">S (Subjektif) — Keluhan / Wawancara Pasien</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-comment-medical input-icon-textarea"></i>
+                <textarea id="modal-askep-subjektif" rows="2"
+                  placeholder="Isikan hasil wawancara / keluhan pasien"></textarea>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="modal-askep-objektif">O (Objektif) — Tensi, BB, TB, Lab, dll</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-heart-pulse input-icon-textarea"></i>
+                <textarea id="modal-askep-objektif" rows="2"
+                  placeholder="Contoh: TD 120/80, BB 65kg, TB 170cm, GDS 100 mg/dL"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-askep-diagnosa">Diagnosa Keperawatan</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-stethoscope input-icon-textarea"></i>
+              <textarea id="modal-askep-diagnosa" rows="2" placeholder="Masukkan diagnosa keperawatan"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-askep-intervensi">Intervensi</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-list-check input-icon-textarea"></i>
+              <textarea id="modal-askep-intervensi" rows="2" placeholder="Rencana tindakan keperawatan"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-askep-implementasi">Implementasi</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-hand-holding-medical input-icon-textarea"></i>
+              <textarea id="modal-askep-implementasi" rows="2" placeholder="Tindakan yang telah dilakukan"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-askep-evaluasi">Evaluasi</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-chart-line input-icon-textarea"></i>
+              <textarea id="modal-askep-evaluasi" rows="2"
+                placeholder="Hasil evaluasi dari tindakan keperawatan"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-patient-modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-patient-modal">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 <strong>Widan Health Care</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
+      <p class="footer-sub">Aplikasi Praktik Mandiri Perawat • Dibuat untuk Efisiensi Pelayanan Kesehatan</p>
+    </div>
+  </footer>
+
+  <!-- Supabase JS Client SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Custom Logic JS -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>
